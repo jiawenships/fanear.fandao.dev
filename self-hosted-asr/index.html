@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小耳「自建服务」转写接口说明｜小耳 Earlet</title><meta name="description" content="小耳「自建服务」转写要对接的接口：小耳发什么、要什么返回、出错时怎么回，以及已核对过的服务。"><link rel="canonical" href="https://fanear.fandao.dev/self-hosted-asr/"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="小耳 Earlet"><meta property="og:title" content="小耳「自建服务」转写接口说明"><meta property="og:description" content="小耳「自建服务」转写要对接的接口：小耳发什么、要什么返回、出错时怎么回，以及已核对过的服务。"><meta property="og:url" content="https://fanear.fandao.dev/self-hosted-asr/"><meta property="og:image" content="https://fanear.fandao.dev/og-icon.png"><meta name="twitter:card" content="summary"><meta name="generator" content="Astro v7.3.7"><link rel="stylesheet" href="/_astro/Base.CLKC5f56.css"><style>@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.wrap>section.feature,.wrap .steps>li.step,.wrap .faq-groups>section.faq-group{view-timeline:--fe-sec block;border-top-color:#0000;position:relative}.wrap>section.feature:before,.wrap .steps>li.step:before,.wrap .faq-groups>section.faq-group:before{content:"";background:var(--c-line);transform-origin:0;width:100%;height:1px;animation-name:fe-page-rule;animation-duration:auto;animation-timing-function:cubic-bezier(.3,0,.2,1);animation-fill-mode:both;animation-timeline:--fe-sec;animation-range:entry entry 30%;position:absolute;top:-1px;left:0}.wrap>section.feature .feature-text,.wrap .steps>li.step>:not(.step-shots),.wrap .faq-groups>section.faq-group>*{animation-name:fe-page-rise;animation-duration:auto;animation-timing-function:cubic-bezier(.25,.6,.2,1);animation-fill-mode:both;animation-timeline:view();animation-range:entry entry 50%}.wrap>section.feature .feature-shots,.wrap .steps>li.step>.step-shots{animation-name:fe-page-shot;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view();animation-range:entry cover 45%}@keyframes fe-page-rule{0%{scale:0 1}}@keyframes fe-page-rise{0%{translate:0 var(--fe-page-rise,28px)}}@keyframes fe-page-shot{0%{translate:0 var(--fe-page-shot-rise,96px);scale:.96}}}}@media (width<=767px){.wrap{--fe-page-rise:20px;--fe-page-shot-rise:64px}}
+.wrap[data-astro-cid-n6pjkpbp]{max-width:calc(var(--measure) + 2 * var(--gutter));padding:0 var(--gutter) var(--s-8);margin:0 auto}.doc[data-astro-cid-n6pjkpbp] h1{padding:var(--s-7) 0 var(--s-4);letter-spacing:.02em;font-size:34px;line-height:1.25}.doc[data-astro-cid-n6pjkpbp] h2{margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid var(--c-line);scroll-margin-top:var(--s-5);font-size:22px}.doc[data-astro-cid-n6pjkpbp] p,.doc[data-astro-cid-n6pjkpbp] ul,.doc[data-astro-cid-n6pjkpbp] table{margin-top:var(--s-3);color:var(--c-ink-2)}.doc[data-astro-cid-n6pjkpbp] h1+p{max-width:var(--measure);font-size:18px;line-height:1.7}.doc[data-astro-cid-n6pjkpbp] ul{padding-left:1.4em}.doc[data-astro-cid-n6pjkpbp] li+li{margin-top:var(--s-2)}.doc[data-astro-cid-n6pjkpbp] code{background:var(--c-wash);color:var(--c-ink);overflow-wrap:anywhere;border-radius:4px;padding:1px 6px;font-size:.9em}.doc[data-astro-cid-n6pjkpbp] table{border-collapse:collapse;max-width:100%;font-size:15px;line-height:1.6;display:block;overflow-x:auto}.doc[data-astro-cid-n6pjkpbp] th,.doc[data-astro-cid-n6pjkpbp] td{min-width:6em;padding:var(--s-2) var(--s-3);border:1px solid var(--c-line);text-align:left;vertical-align:top}.doc[data-astro-cid-n6pjkpbp] th{background:var(--c-wash);color:var(--c-ink);white-space:nowrap}@media (width>=768px){.doc[data-astro-cid-n6pjkpbp] h1{padding:var(--s-8) 0 var(--s-5)}.doc[data-astro-cid-n6pjkpbp] h2{font-size:24px}}
+</style></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header" data-astro-cid-nen7h5rs><div class="header-inner" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs><svg class="logo" width="19" height="26" viewBox="260 150 536 721" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path class="logo-me" d="M516.00 151.24C513.08 151.45 507.33 151.85 503.00 152.29C498.67 152.72 494.33 153.20 490.00 153.84C485.67 154.48 481.33 155.25 477.00 156.11C472.67 156.96 468.33 157.89 464.00 158.94C459.67 159.99 455.33 161.14 451.00 162.40C446.67 163.67 442.33 165.03 438.00 166.54C433.67 168.05 429.33 169.69 425.00 171.45C420.67 173.20 416.33 175.06 412.00 177.07C407.67 179.08 403.33 181.23 399.00 183.54C394.67 185.84 390.33 188.29 386.00 190.92C381.67 193.54 377.33 196.32 373.00 199.30C368.67 202.28 364.33 205.40 360.00 208.77C355.67 212.15 351.32 215.75 347.00 219.55C342.68 223.35 338.24 227.40 334.09 231.56C329.93 235.71 325.86 240.18 322.07 244.50C318.29 248.82 314.74 253.17 311.38 257.50C308.02 261.83 304.88 266.17 301.91 270.50C298.94 274.83 296.17 279.17 293.56 283.50C290.95 287.83 288.52 292.17 286.25 296.50C283.97 300.83 281.88 305.17 279.92 309.50C277.97 313.83 276.17 318.17 274.53 322.50C272.89 326.83 271.41 331.17 270.06 335.50C268.72 339.83 267.52 344.17 266.46 348.50C265.40 352.83 264.46 357.17 263.71 361.50C262.95 365.83 262.36 370.17 261.91 374.50C261.46 378.83 261.14 383.17 261.02 387.50C260.90 391.83 260.94 396.17 261.19 400.50C261.44 404.83 261.87 409.17 262.53 413.50C263.19 417.83 264.02 422.17 265.13 426.50C266.24 430.83 267.52 435.17 269.20 439.50C270.88 443.83 272.80 448.17 275.21 452.50C277.63 456.83 280.33 461.22 283.71 465.50C287.09 469.78 291.37 474.44 295.50 478.20C299.64 481.96 304.17 485.22 308.50 488.07C312.83 490.92 317.17 493.20 321.50 495.30C325.83 497.39 330.17 498.87 334.50 500.65C338.83 502.42 343.17 504.01 347.50 505.96C351.83 507.91 356.17 509.97 360.50 512.34C364.83 514.71 369.17 517.21 373.50 520.18C377.83 523.15 382.33 526.43 386.50 530.15C390.66 533.87 394.98 538.28 398.49 542.50C402.00 546.73 404.99 551.17 407.57 555.50C410.14 559.83 412.23 564.17 413.94 568.50C415.66 572.83 416.92 577.17 417.86 581.50C418.81 585.83 419.41 590.17 419.62 594.50C419.83 598.83 419.64 603.17 419.11 607.50C418.57 611.83 417.68 616.17 416.41 620.50C415.13 624.83 413.57 629.17 411.46 633.50C409.35 637.83 406.83 642.18 403.74 646.50C400.65 650.82 396.88 655.43 392.92 659.44C388.96 663.45 384.32 667.30 380.00 670.57C375.68 673.84 371.33 676.48 367.00 679.06C362.67 681.64 358.33 683.49 354.00 686.05C349.67 688.62 345.22 691.05 341.00 694.46C336.78 697.87 332.15 702.33 328.66 706.50C325.16 710.67 322.39 715.17 320.04 719.50C317.69 723.83 315.96 728.17 314.57 732.50C313.18 736.83 312.25 741.17 311.72 745.50C311.20 749.83 311.15 754.17 311.41 758.50C311.67 762.83 312.31 767.17 313.29 771.50C314.27 775.83 315.61 780.17 317.29 784.50C318.97 788.83 320.96 793.17 323.37 797.50C325.78 801.83 328.52 806.18 331.75 810.50C334.98 814.82 338.77 819.36 342.73 823.44C346.69 827.52 351.20 831.52 355.50 834.97C359.80 838.42 364.17 841.41 368.50 844.15C372.83 846.90 377.17 849.24 381.50 851.42C385.83 853.61 390.17 855.53 394.50 857.26C398.83 858.99 403.17 860.47 407.50 861.80C411.83 863.12 416.17 864.24 420.50 865.21C424.83 866.17 429.17 866.95 433.50 867.59C437.83 868.22 442.17 868.71 446.50 869.03C450.83 869.35 455.17 869.44 459.50 869.50C463.83 869.56 468.17 869.54 472.50 869.37C476.83 869.20 481.17 868.87 485.50 868.46C489.83 868.06 494.17 867.53 498.50 866.92C502.83 866.30 507.17 865.60 511.50 864.78C515.83 863.97 520.17 863.08 524.50 862.04C528.83 861.01 533.17 859.83 537.50 858.57C541.83 857.31 546.17 855.95 550.50 854.49C554.83 853.03 559.17 851.50 563.50 849.82C567.83 848.15 572.17 846.34 576.50 844.43C580.83 842.52 585.17 840.52 589.50 838.37C593.83 836.21 598.17 833.90 602.50 831.48C606.83 829.06 611.17 826.52 615.50 823.82C619.83 821.13 624.17 818.29 628.50 815.31C632.83 812.32 637.17 809.21 641.50 805.90C645.83 802.59 650.17 799.10 654.50 795.43C658.83 791.77 663.36 787.77 667.48 783.93C671.59 780.08 675.24 776.43 679.19 772.36C683.13 768.29 687.36 763.81 691.15 759.50C694.94 755.19 698.49 750.83 701.92 746.50C705.36 742.17 708.63 737.83 711.78 733.50C714.92 729.17 717.92 724.83 720.80 720.50C723.68 716.17 726.42 711.83 729.06 707.50C731.70 703.17 734.20 698.83 736.62 694.50C739.04 690.17 741.37 685.83 743.57 681.50C745.77 677.17 747.84 672.83 749.84 668.50C751.84 664.17 753.75 659.83 755.57 655.50C757.39 651.17 759.11 646.83 760.76 642.50C762.41 638.17 763.99 633.83 765.48 629.50C766.98 625.17 768.39 620.83 769.73 616.50C771.06 612.17 772.31 607.83 773.51 603.50C774.72 599.17 775.85 594.83 776.93 590.50C778.01 586.17 779.04 581.83 779.99 577.50C780.94 573.17 781.81 568.83 782.63 564.50C783.46 560.17 784.23 555.83 784.95 551.50C785.68 547.17 786.36 542.83 787.00 538.50C787.64 534.17 788.22 529.83 788.78 525.50C789.34 521.17 789.87 516.83 790.35 512.50C790.83 508.17 791.27 503.83 791.67 499.50C792.07 495.17 792.44 490.83 792.76 486.50C793.08 482.17 793.37 477.83 793.59 473.50C793.81 469.17 793.96 464.83 794.11 460.50C794.26 456.17 794.46 451.83 794.50 447.50C794.54 443.17 794.43 438.83 794.32 434.50C794.21 430.17 794.07 425.83 793.85 421.50C793.62 417.17 793.34 412.83 793.00 408.50C792.66 404.17 792.27 399.83 791.81 395.50C791.35 391.17 790.85 386.83 790.24 382.50C789.63 378.17 788.92 373.83 788.13 369.50C787.34 365.17 786.49 360.83 785.51 356.50C784.54 352.17 783.46 347.83 782.28 343.50C781.11 339.17 779.85 334.83 778.47 330.50C777.09 326.17 775.60 321.83 773.99 317.50C772.37 313.17 770.65 308.83 768.77 304.50C766.89 300.17 764.89 295.83 762.70 291.50C760.51 287.17 758.18 282.83 755.65 278.50C753.11 274.17 750.40 269.83 747.48 265.50C744.57 261.17 741.48 256.83 738.17 252.50C734.85 248.17 731.39 243.83 727.61 239.50C723.83 235.17 719.68 230.67 715.49 226.54C711.31 222.41 706.83 218.43 702.50 214.72C698.17 211.00 693.83 207.52 689.50 204.23C685.17 200.94 680.83 197.87 676.50 194.99C672.17 192.10 667.83 189.44 663.50 186.92C659.17 184.40 654.83 182.09 650.50 179.88C646.17 177.67 641.83 175.58 637.50 173.66C633.17 171.74 628.83 169.99 624.50 168.35C620.17 166.72 615.83 165.24 611.50 163.84C607.17 162.44 602.83 161.11 598.50 159.96C594.17 158.80 589.83 157.84 585.50 156.92C581.17 156.01 576.83 155.18 572.50 154.48C568.17 153.78 563.83 153.22 559.50 152.74C555.17 152.26 550.83 151.88 546.50 151.59C542.17 151.30 537.83 151.10 533.50 151.01C529.17 150.92 523.42 151.00 520.50 151.04C517.58 151.08 518.92 151.04 516.00 151.24Z" data-astro-cid-f7espo7c></path><g data-astro-cid-f7espo7c><rect class="logo-eye" x="422.04" y="332.26" width="61.82" height="122.50" rx="30.91" transform="rotate(11.69 452.95 393.51)" data-astro-cid-f7espo7c></rect><rect class="logo-eye" x="528.56" y="346.31" width="62.08" height="123.98" rx="31.04" transform="rotate(11.92 559.60 408.30)" data-astro-cid-f7espo7c></rect></g><circle class="logo-p1" cx="344.18" cy="597.57" r="41.83" data-astro-cid-f7espo7c></circle></svg><span class="brand-name" data-astro-cid-nen7h5rs>小耳</span><span class="brand-en" data-astro-cid-nen7h5rs>Earlet</span></a><a class="status" href="/changelog/" title="搜「小耳」就能下载，现在收费 1 元。" data-astro-cid-nen7h5rs>已上架 App Store</a><nav class="site-nav" aria-label="栏目" data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>首页</a><a href="/progress/" data-astro-cid-nen7h5rs><i class="live-dot" aria-hidden="true" data-astro-cid-nen7h5rs></i>开发进度</a><a href="/changelog/" data-astro-cid-nen7h5rs>更新记录</a><a href="/help/" aria-current="page" data-astro-cid-nen7h5rs>帮助中心</a></nav></div></header><main id="main" class="wrap" data-astro-cid-n6pjkpbp><article class="doc" data-astro-cid-n6pjkpbp><h1 id="小耳自建服务转写接口说明">小耳「自建服务」转写接口说明</h1>
+<p>小耳按兼容的语音转文字接口 <code>POST /v1/audio/transcriptions</code> 对接你自己的转写服务。服务端用什么软件、什么模型都行，请求和返回按下面来就能接。没有转写接口、只有对话接口（<code>/v1/chat/completions</code>）能收音频的大模型也能接，见「对话接口（音频大模型）」。</p>
+<h2 id="小耳发什么">小耳发什么</h2>
+<ul>
+<li>地址：设置里填到 <code>/v1</code> 为止，比如 <code>https://asr.example.com/v1</code>，小耳在后面接 <code>/audio/transcriptions</code>。也可以把服务商文档、控制台里的完整接口地址整段粘进来（以 <code>/audio/transcriptions</code> 结尾，可以带 <code>?api-version=</code> 这类参数，比如 Azure 上的语音服务部署地址），小耳认出结尾换成要发的接口，参数原样带上；地址里不收密钥参数（<code>key=</code>、<code>token=</code> 这类），密钥填在「密钥」一栏。https 和 http 都收（http 不加密，公网上能用 https 就用 https）；https 要正规证书，不收自签名证书。</li>
+<li>一块录音（通常 15 分钟）发一次 <code>POST</code>，<code>multipart/form-data</code>。每次都带请求头 <code>Prefer: respond-async</code>：服务支持异步就先回任务号、小耳过一会再来查（见「异步」，推荐）；不认这个头、照旧同步回结果的，小耳等着，最多等 600 秒。没有流式。「测试连接」测出只回文字的服务不整块发，切成小段一段发一次（见「只回文字的服务」）。</li>
+<li>填了密钥才带 <code>Authorization: Bearer &lt;密钥&gt;</code>，同时带 <code>api-key: &lt;密钥&gt;</code>（交任务和查任务都带；有的服务只认 <code>api-key</code>）；没填两个都不带。地址是 Azure 上的部署（<code>*.cognitiveservices.azure.com</code> 等）只带 <code>api-key</code>（Azure 的 <code>Authorization: Bearer</code> 只收 Entra 令牌）。模型名没填、地址里有 <code>/deployments/&lt;部署名&gt;/</code> 的，用部署名当模型名。</li>
+<li>整块送时一次就是一整块：通常 900 秒（15 分钟，切块结束可能多出零点几秒）的录音，文件约 7MB（约 7,000,000 字节）（AAC 单声道，实测平均每小时 29MB）。服务、反向代理的单次时长和上传体积上限都要放得下，体积建议留到 15MB 以上。收不下就回 HTTP <code>413</code>，正文用错误体写清上限（如 <code>{"error":{"message":"audio longer than 300 seconds","code":"audio_too_long"}}</code>）；小耳把它显示成「你的服务拒收了这段录音」，带上状态码和原话，不会自己改小再送。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>表单字段</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td>文件名 <code>audio.m4a</code>，<code>Content-Type: audio/mp4</code>（AAC 单声道；默认原样，15 分钟约 7MB，不压缩）</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>设置里填的模型名</td>
+</tr>
+<tr>
+<td><code>response_format</code></td>
+<td>「分说话人」关：<code>verbose_json</code>；开：<code>diarized_json</code>；只回文字的服务切小段送时用测试连接测出的那种（一般是 <code>json</code>）</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>转写语言（设置 › 语音转文字 › 转写语言，2026-10-22 起），ISO-639-1：<code>zh</code>（繁体）、<code>en</code>、<code>ja</code>、<code>ko</code>、<code>es</code>、<code>fr</code>、<code>de</code>、<code>it</code>、<code>pt</code>；转写语言是简体中文时不发，服务自己认（中英夹杂、粤语不被强制成普通话）</td>
+</tr>
+<tr>
+<td><code>chunking_strategy</code></td>
+<td>只在整块送 <code>diarized_json</code> 时发，值 <code>auto</code>；切小段送不发</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>常用词（2026-11-03 起）：设置 › 常用词里的人名、地名、品牌、产品名，只有词，不是指令；中文用「，」隔开、「。」结尾（日文「、」，其他语言「, 」），最多 200 字，本人自己加的排在前面。每块、每段都带（不跨请求记）。「测试连接」测出服务收这个字段才带，见「出错时」；没有常用词不发</td>
+</tr>
+</tbody>
+</table>
+<p>不发 <code>timestamp_granularities</code>、<code>stream</code>。服务不认识的字段请忽略，不要报错。</p>
+<p><code>prompt</code> 怎么用由服务定：当热词或上文（有的服务用作上下文，Whisper 类用作前文）都行。Whisper 类模型会照 prompt 的写法和标点出字，所以小耳把词拼成带标点的一句；不想用就忽略这个字段。</p>
+<h2 id="小耳要什么返回">小耳要什么返回</h2>
+<p>HTTP 200，一个 JSON 对象。小耳只读下表几样；<code>task</code>、<code>language</code>、<code>duration</code>、<code>usage</code>、<code>id</code>、<code>type</code>、<code>words</code> 等有没有都行。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>segments</code></td>
+<td>有就整块送：数组，一句一项；没人说话回 <code>[]</code>。没有就按只回文字的服务切小段送（见下）</td>
+</tr>
+<tr>
+<td><code>segments[].start</code>、<code>segments[].end</code></td>
+<td>有 <code>segments</code> 时必须有，数字，单位秒，从这块录音开头算；0 ≤ start ≤ end ≤ 14400</td>
+</tr>
+<tr>
+<td><code>segments[].text</code></td>
+<td>有 <code>segments</code> 时必须有，字符串</td>
+</tr>
+<tr>
+<td><code>segments[].speaker</code></td>
+<td>可选；字符串（<code>"A"</code>、<code>"SPEAKER_00"</code>、<code>"S01"</code>）或整数（<code>0</code>、<code>1</code>）都行；没有就由手机整块分说话人（北京 11-27 起，spec fanear-free-speakers-20261127；以前按不分说话人显示）</td>
+</tr>
+<tr>
+<td><code>words</code></td>
+<td>可选；没有 <code>segments</code> 时才用：逐词时间数组，每项 <code>word</code>（字符串）、<code>start</code>、<code>end</code>（秒，0 ≤ start ≤ end ≤ 14400），兼容接口的 <code>verbose_json</code> 写法；只在「分说话人」关（要 <code>verbose_json</code>）时这样读，<code>diarized_json</code> 要回 <code>segments</code>。小耳按顶层 <code>text</code> 的句末标点（。！？!?，英文句号）把词拼成句子，一句的起止取这句第一个词和最后一个词，整块送，没有标点的长段满 20 秒后在逗号或停顿处断、满 30 秒硬断；说话人由手机按声音分（同只回文字的服务）；只数字母、数字和汉字，<code>words</code> 和 <code>text</code> 的字要一个个对得上（比如一边「四百」一边「400」就对不上），对不上、时间不对就按只回文字处理</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>只回文字的服务必须有（整段文字）；有 <code>segments</code> 时只用来分清「没人说话」和「有字没有每句时间」；只回 <code>words</code> 时用它的标点切句</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>verbose_json</code> 和 <code>diarized_json</code> 按同一张表读：开着「分说话人」时回带 <code>speaker</code> 的 <code>verbose_json</code> 也行；关着时服务自己带了 <code>speaker</code> 也照样用。</li>
+<li>说话人标签只在这一块里有效：小耳按出现顺序编成第 1、2、3 个人；跨块是不是同一个人由小耳自己的声纹判断，服务不用管，也不用跨块保持一致。</li>
+<li>分段没有长度和条数限制，按时间先后排。建议一句一段（几秒到二三十秒）：小耳里点一句话会从那句开头播放，一整块只回一段也能转，但只能从头播放。</li>
+<li>某一句的 start、end 缺了或超出范围，这一块整块算失败，不会只丢那一句。</li>
+</ul>
+<h2 id="异步推荐跑得慢的模型必用">异步（推荐，跑得慢的模型必用）</h2>
+<p>一块 15 分钟的录音，CPU 或小显卡上的模型常要转好几分钟，同步等容易超时（反向代理、隧道、手机切网都会断）。支持异步的服务交上就回，小耳过一会再来查，连接不用一直开着；App 被挂起、断网，回来凭任务号接着查，不重交。</p>
+<p>交任务：小耳的 <code>POST {地址}/audio/transcriptions</code> 带 <code>Prefer: respond-async</code>，表单和同步一样。服务回：</p>
+<ul>
+<li>HTTP <code>202</code>，JSON <code>{"id": "任务号", "status": "queued"}</code>（<code>status</code> 也可以是 <code>processing</code>）。任务号是字符串，只用字母、数字和 <code>-._~</code> 最稳。</li>
+<li>可以带 <code>Location</code> 响应头指明查询地址（相对路径或同一个服务的完整网址；放在反向代理的子路径后面时要写对前缀，不确定就别带）。Location 必须与提交地址的协议、主机、端口相同；指向其他服务的会报错，不会把密钥带到别处。</li>
+</ul>
+<p>查任务：<code>GET {地址}/audio/transcriptions/{id}</code>（有 <code>Location</code> 用 <code>Location</code>），带同样的 <code>Authorization</code>。交上即可查询；未完成时从约 3 秒间隔起退避，最长 30 秒一次；一块最多查 24 小时。服务回 HTTP 200 和下面之一：</p>
+<table>
+<thead>
+<tr>
+<th>回包</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"id":"…","status":"queued"}</code> 或 <code>"processing"</code></td>
+<td>还在排队或在转，过一会再查（回 HTTP 202 也算还在转）</td>
+</tr>
+<tr>
+<td><code>{"id":"…","status":"completed", …}</code></td>
+<td>转完了：其余字段和同步的返回一样（<code>segments</code>、<code>text</code>，见「小耳要什么返回」）</td>
+</tr>
+<tr>
+<td><code>{"id":"…","status":"failed","error":{"message":"…","code":"…"}}</code></td>
+<td>转失败了：小耳把 code 和 message 放进出错详情；点重试会重新交</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>只认这四个 <code>status</code>，别的值小耳报「任务状态不认识」，不会一直等。</li>
+<li>找不到这个任务回 HTTP <code>404</code>：小耳重交一次；重交的也找不到就报失败，不再交（重交会让服务重算一遍）。</li>
+<li>任务状态和结果至少保留 24 小时；即使已经被查询到也不要立即删除：手机刚收到结果时可能被挂起，恢复后仍需查询。处理完即可删除临时录音，结果按保留期限清理。</li>
+<li>没带 <code>Prefer: respond-async</code> 的请求照旧同步回结果（老版本 App 这样发）。</li>
+<li>只回文字的服务切小段送时，每段也照这个流程交和查。</li>
+<li>「测试连接」也走异步：交上测试音以后在设置页查到完成：测试音约 6 秒，每次请求最多等 30 秒，异步查询最多等 60 秒；没转完会提示，不会一直等 600 秒。</li>
+</ul>
+<p>密钥校验、结果按 24 小时清理、同一时间只跑一个任务（显存不够时）请按自己的情况加。</p>
+<h2 id="只回文字的服务">只回文字的服务</h2>
+<p>只回整段文字、没有每句时间的服务也能接：返回里没有 <code>segments</code>、或 <code>segments</code> 空着却有 <code>text</code>，或者不认 <code>verbose_json</code>、<code>diarized_json</code> 但认 <code>json</code>。</p>
+<ul>
+<li>在设置里点「测试连接」时小耳测出来并记住；换了地址、模型或「分说话人」开关，会重新测。</li>
+<li>以后每块：用手机自带的声音识别找出哪里有人说话，在停顿处切成最长约 30 秒的小段，没人说话的部分不发；每段发一次，<code>response_format</code> 用测出来的那种（一般是 <code>json</code>），不带 <code>chunking_strategy</code>。</li>
+<li>返回只要顶层的 <code>text</code>（字符串）。小耳按句末标点（。！？!?）分句、按字数估每句的时间（点一句播放会差一两秒），说话的人由手机按声音认。</li>
+<li>一块要发二三十到四十次请求（15 分钟），服务要撑得住连着来的请求；支持异步的每段也是交了再查。</li>
+</ul>
+<h2 id="对话接口音频大模型">对话接口（音频大模型）</h2>
+<p>服务没有 <code>/audio/transcriptions</code>、只有兼容对话接口 <code>POST /v1/chat/completions</code> 能收音频的（比如小红书 dots3-note-prev，官方接口或自己用 vLLM、SGLang 部署的）也能接：设置里照样填到 <code>/v1</code> 为止的地址和模型名。</p>
+<ul>
+<li>「测试连接」先照旧测转写接口；它回 <code>404</code>、<code>405</code>、<code>501</code>、<code>401</code>、<code>403</code>（有的网关对不存在的路径也先回 401/403），或回 <code>400</code>/<code>422</code> 但不是不认 <code>response_format</code>（比如 vLLM 说这个模型不支持转写），小耳再试对话接口，转出字就记住，以后都走对话接口。<code>429</code>、<code>413</code>、连不上、超时不会改试对话接口。</li>
+<li>对话接口也不通时只报一边的错，另一边放进详情：对话接口也回 <code>404</code>、<code>405</code>、<code>501</code>（两条路都不在，多半地址填错），或两边都回 <code>401</code>/<code>403</code>，报转写接口那次；其余（对话接口这条路在，回了密钥不对、限流、参数不对、服务出错等）报对话接口的错。</li>
+<li>录音在手机上按停顿切成最长约 30 秒的小段，没人说话的部分不发，每段发一次（16kHz 单声道 WAV）；一块 15 分钟要发三四十次。所有对话接口的请求任意一分钟最多约 60 次，多的排队等。每次最多等 300 秒。</li>
+<li>鉴权：填了密钥同时带 <code>Authorization: Bearer &lt;密钥&gt;</code> 和 <code>api-key: &lt;密钥&gt;</code>；没填都不带。</li>
+<li>请求正文是 JSON：<code>model</code> 填设置里的模型名；<code>messages</code> 两条，<code>system</code> 一条是英文转写指令（原文见下一条），<code>user</code> 一条的 <code>content</code> 是一段音频加一句 <code>{"type": "text", "text": "Transcribe this audio verbatim."}</code>；<code>temperature</code> 为 <code>0</code>，<code>stream</code> 为 <code>false</code>，<code>max_tokens</code> 为 <code>4096</code>。</li>
+<li>转写指令原文：<code>You are a speech-to-text transcriber. Transcribe the speech in the user's audio verbatim, word for word, in the language it is spoken, with natural punctuation. Do not translate, summarize, correct, or answer anything said in the audio. Output only the transcript text, with no explanations, labels, timestamps, or quotation marks. If no one speaks, output nothing.</code></li>
+<li>音频有两种写法，测试连接时按顺序试，哪种转出字就一直用哪种。</li>
+<li>写法一（先试）：音频放 <code>{"type": "audio_url", "audio_url": {"url": "data:audio/wav;base64,…"}}</code>，正文里同时带 <code>"chat_template_kwargs": {"enable_thinking": false}</code> 关掉深度思考。小红书 dots 官方接口（2026-10-23 用真密钥测通）、vLLM、SGLang 收这种。</li>
+<li>写法二（写法一不行再试）：音频放 <code>{"type": "input_audio", "input_audio": {"data": "不带前缀的 base64", "format": "wav"}}</code>，不带 <code>chat_template_kwargs</code>。vLLM 支持这种写法；dots 官方接口不收（回 400）。</li>
+<li>返回：HTTP 200，小耳只读 <code>choices[0].message.content</code>（字符串，或 <code>[{"type": "text", "text": "…"}]</code> 拼起来）。<code>&lt;think&gt;…&lt;/think&gt;</code> 会去掉，<code>reasoning_content</code> 不看。空文字当这一段没人说话。<code>finish_reason</code> 是 <code>length</code>（写到上限被截断）时这一段算失败，不存半截。</li>
+<li>回来的不像转写也算这一段失败、不存（北京 12-13，U3218：一台服务把发过去的 content 原样回来，一段 30 秒回约 128 万个字符的 base64 音频，存下后手机一读就卡死）：<code>content</code> 里有连着 4096 个以上的 base64 字符（字母、数字、<code>+</code>、<code>/</code>，用到 32 种以上；复读的几个字母不算），报「回的不是转写」，测试连接也不过；比 <code>max_tokens</code> 写满还长（超过 4096×8 个字）照截断算，对半切开再送一次。</li>
+<li>文字按句末标点分句、按字数估每句的时间，说话的人由手机按声音认（和「只回文字的服务」一样）。所以 system 提示里要求只出原话：模型加了说明或回答了音频里的问题，这些字会进转写。</li>
+<li>出错时回非 200，带 <code>{"error": {"message": "…", "code": "…"}}</code>（code 是字符串或数字都行）；小耳把它放进出错详情。</li>
+</ul>
+<h2 id="出错时">出错时</h2>
+<ul>
+<li>回非 200 的状态码，最好带 兼容格式的错误体 <code>{"error":{"message":"…","type":"…","code":"…"}}</code>，小耳把 code 和 message 放进出错详情。</li>
+<li>不认要的 <code>response_format</code> 时回 400 或 422，正文里写出 <code>response_format</code> 或格式名：小耳会提示「关掉/打开『分说话人』再试」。</li>
+<li>不收 <code>prompt</code> 时最好回 400 或 422，错误体 <code>error.param</code> 写 <code>prompt</code>（没有 <code>param</code> 时正文点名 <code>prompt</code>，FastAPI 类 422 的 <code>detail[].loc</code> 含 <code>prompt</code> 也行）。「测试连接」带着 <code>prompt</code> 回 400、422 或 5xx（笼统的报错也算）时，不带 <code>prompt</code> 再测一次：还不通就报不带的那次；通了，点名 <code>prompt</code> 的记下不收，没点名的再带 <code>prompt</code> 测一次确认（防第一次碰上临时出错），还不通才记不收。记下不收以后都不带常用词。测试连接以后又不收了，小耳这一块报 <code>PromptRejected</code>，提示点「测试连接」重测，不会自动去掉重发（整块要再传一遍）。兼容接口 的 〔原标识已归档〕 官方写明不支持 <code>prompt</code>。</li>
+<li>其他 4xx（录音太长、太大、你自己定的限制等）：小耳提示「你的服务拒收了这段录音」，卡片上带状态码和你的错误码、原话，详情可以整段交给帮你搭服务的 AI；这不算小耳出错。没有自定义错误码的 401、403 仍按密钥不对提示。</li>
+<li>没测过就只回整段文字（没有 <code>segments</code>，或 <code>segments</code> 空着却有 <code>text</code>）：小耳提示「这个服务只回文字，没有每句时间」，点「测试连接」重测后改切小段送；这块不会当成没人说话。</li>
+<li>「测试连接」发一句约 6 秒的合成语音（m4a，不是录音），带上 <code>prompt</code>（设置里的常用词，还没有常用词就带测试词「饭耳」）：回了带时间的 <code>segments</code>（或能拼成句子的 <code>words</code>）就整块送；回了文字没有每句时间、或 400/422 不认这个格式，再用 <code>response_format=json</code> 发一次，回了文字就记成只回文字；转写接口不通（见「对话接口」）就改用同一句话的 WAV 试对话接口；最后不带密钥发一次，也回 200 会提示「服务没设密码」。</li>
+</ul>
+</article></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="footer-inner" data-astro-cid-jo6i4kqk><div class="footer-brand" data-astro-cid-jo6i4kqk><svg class="logo" width="15" height="20" viewBox="260 150 536 721" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path class="logo-me" d="M516.00 151.24C513.08 151.45 507.33 151.85 503.00 152.29C498.67 152.72 494.33 153.20 490.00 153.84C485.67 154.48 481.33 155.25 477.00 156.11C472.67 156.96 468.33 157.89 464.00 158.94C459.67 159.99 455.33 161.14 451.00 162.40C446.67 163.67 442.33 165.03 438.00 166.54C433.67 168.05 429.33 169.69 425.00 171.45C420.67 173.20 416.33 175.06 412.00 177.07C407.67 179.08 403.33 181.23 399.00 183.54C394.67 185.84 390.33 188.29 386.00 190.92C381.67 193.54 377.33 196.32 373.00 199.30C368.67 202.28 364.33 205.40 360.00 208.77C355.67 212.15 351.32 215.75 347.00 219.55C342.68 223.35 338.24 227.40 334.09 231.56C329.93 235.71 325.86 240.18 322.07 244.50C318.29 248.82 314.74 253.17 311.38 257.50C308.02 261.83 304.88 266.17 301.91 270.50C298.94 274.83 296.17 279.17 293.56 283.50C290.95 287.83 288.52 292.17 286.25 296.50C283.97 300.83 281.88 305.17 279.92 309.50C277.97 313.83 276.17 318.17 274.53 322.50C272.89 326.83 271.41 331.17 270.06 335.50C268.72 339.83 267.52 344.17 266.46 348.50C265.40 352.83 264.46 357.17 263.71 361.50C262.95 365.83 262.36 370.17 261.91 374.50C261.46 378.83 261.14 383.17 261.02 387.50C260.90 391.83 260.94 396.17 261.19 400.50C261.44 404.83 261.87 409.17 262.53 413.50C263.19 417.83 264.02 422.17 265.13 426.50C266.24 430.83 267.52 435.17 269.20 439.50C270.88 443.83 272.80 448.17 275.21 452.50C277.63 456.83 280.33 461.22 283.71 465.50C287.09 469.78 291.37 474.44 295.50 478.20C299.64 481.96 304.17 485.22 308.50 488.07C312.83 490.92 317.17 493.20 321.50 495.30C325.83 497.39 330.17 498.87 334.50 500.65C338.83 502.42 343.17 504.01 347.50 505.96C351.83 507.91 356.17 509.97 360.50 512.34C364.83 514.71 369.17 517.21 373.50 520.18C377.83 523.15 382.33 526.43 386.50 530.15C390.66 533.87 394.98 538.28 398.49 542.50C402.00 546.73 404.99 551.17 407.57 555.50C410.14 559.83 412.23 564.17 413.94 568.50C415.66 572.83 416.92 577.17 417.86 581.50C418.81 585.83 419.41 590.17 419.62 594.50C419.83 598.83 419.64 603.17 419.11 607.50C418.57 611.83 417.68 616.17 416.41 620.50C415.13 624.83 413.57 629.17 411.46 633.50C409.35 637.83 406.83 642.18 403.74 646.50C400.65 650.82 396.88 655.43 392.92 659.44C388.96 663.45 384.32 667.30 380.00 670.57C375.68 673.84 371.33 676.48 367.00 679.06C362.67 681.64 358.33 683.49 354.00 686.05C349.67 688.62 345.22 691.05 341.00 694.46C336.78 697.87 332.15 702.33 328.66 706.50C325.16 710.67 322.39 715.17 320.04 719.50C317.69 723.83 315.96 728.17 314.57 732.50C313.18 736.83 312.25 741.17 311.72 745.50C311.20 749.83 311.15 754.17 311.41 758.50C311.67 762.83 312.31 767.17 313.29 771.50C314.27 775.83 315.61 780.17 317.29 784.50C318.97 788.83 320.96 793.17 323.37 797.50C325.78 801.83 328.52 806.18 331.75 810.50C334.98 814.82 338.77 819.36 342.73 823.44C346.69 827.52 351.20 831.52 355.50 834.97C359.80 838.42 364.17 841.41 368.50 844.15C372.83 846.90 377.17 849.24 381.50 851.42C385.83 853.61 390.17 855.53 394.50 857.26C398.83 858.99 403.17 860.47 407.50 861.80C411.83 863.12 416.17 864.24 420.50 865.21C424.83 866.17 429.17 866.95 433.50 867.59C437.83 868.22 442.17 868.71 446.50 869.03C450.83 869.35 455.17 869.44 459.50 869.50C463.83 869.56 468.17 869.54 472.50 869.37C476.83 869.20 481.17 868.87 485.50 868.46C489.83 868.06 494.17 867.53 498.50 866.92C502.83 866.30 507.17 865.60 511.50 864.78C515.83 863.97 520.17 863.08 524.50 862.04C528.83 861.01 533.17 859.83 537.50 858.57C541.83 857.31 546.17 855.95 550.50 854.49C554.83 853.03 559.17 851.50 563.50 849.82C567.83 848.15 572.17 846.34 576.50 844.43C580.83 842.52 585.17 840.52 589.50 838.37C593.83 836.21 598.17 833.90 602.50 831.48C606.83 829.06 611.17 826.52 615.50 823.82C619.83 821.13 624.17 818.29 628.50 815.31C632.83 812.32 637.17 809.21 641.50 805.90C645.83 802.59 650.17 799.10 654.50 795.43C658.83 791.77 663.36 787.77 667.48 783.93C671.59 780.08 675.24 776.43 679.19 772.36C683.13 768.29 687.36 763.81 691.15 759.50C694.94 755.19 698.49 750.83 701.92 746.50C705.36 742.17 708.63 737.83 711.78 733.50C714.92 729.17 717.92 724.83 720.80 720.50C723.68 716.17 726.42 711.83 729.06 707.50C731.70 703.17 734.20 698.83 736.62 694.50C739.04 690.17 741.37 685.83 743.57 681.50C745.77 677.17 747.84 672.83 749.84 668.50C751.84 664.17 753.75 659.83 755.57 655.50C757.39 651.17 759.11 646.83 760.76 642.50C762.41 638.17 763.99 633.83 765.48 629.50C766.98 625.17 768.39 620.83 769.73 616.50C771.06 612.17 772.31 607.83 773.51 603.50C774.72 599.17 775.85 594.83 776.93 590.50C778.01 586.17 779.04 581.83 779.99 577.50C780.94 573.17 781.81 568.83 782.63 564.50C783.46 560.17 784.23 555.83 784.95 551.50C785.68 547.17 786.36 542.83 787.00 538.50C787.64 534.17 788.22 529.83 788.78 525.50C789.34 521.17 789.87 516.83 790.35 512.50C790.83 508.17 791.27 503.83 791.67 499.50C792.07 495.17 792.44 490.83 792.76 486.50C793.08 482.17 793.37 477.83 793.59 473.50C793.81 469.17 793.96 464.83 794.11 460.50C794.26 456.17 794.46 451.83 794.50 447.50C794.54 443.17 794.43 438.83 794.32 434.50C794.21 430.17 794.07 425.83 793.85 421.50C793.62 417.17 793.34 412.83 793.00 408.50C792.66 404.17 792.27 399.83 791.81 395.50C791.35 391.17 790.85 386.83 790.24 382.50C789.63 378.17 788.92 373.83 788.13 369.50C787.34 365.17 786.49 360.83 785.51 356.50C784.54 352.17 783.46 347.83 782.28 343.50C781.11 339.17 779.85 334.83 778.47 330.50C777.09 326.17 775.60 321.83 773.99 317.50C772.37 313.17 770.65 308.83 768.77 304.50C766.89 300.17 764.89 295.83 762.70 291.50C760.51 287.17 758.18 282.83 755.65 278.50C753.11 274.17 750.40 269.83 747.48 265.50C744.57 261.17 741.48 256.83 738.17 252.50C734.85 248.17 731.39 243.83 727.61 239.50C723.83 235.17 719.68 230.67 715.49 226.54C711.31 222.41 706.83 218.43 702.50 214.72C698.17 211.00 693.83 207.52 689.50 204.23C685.17 200.94 680.83 197.87 676.50 194.99C672.17 192.10 667.83 189.44 663.50 186.92C659.17 184.40 654.83 182.09 650.50 179.88C646.17 177.67 641.83 175.58 637.50 173.66C633.17 171.74 628.83 169.99 624.50 168.35C620.17 166.72 615.83 165.24 611.50 163.84C607.17 162.44 602.83 161.11 598.50 159.96C594.17 158.80 589.83 157.84 585.50 156.92C581.17 156.01 576.83 155.18 572.50 154.48C568.17 153.78 563.83 153.22 559.50 152.74C555.17 152.26 550.83 151.88 546.50 151.59C542.17 151.30 537.83 151.10 533.50 151.01C529.17 150.92 523.42 151.00 520.50 151.04C517.58 151.08 518.92 151.04 516.00 151.24Z" data-astro-cid-f7espo7c></path><g data-astro-cid-f7espo7c><rect class="logo-eye" x="422.04" y="332.26" width="61.82" height="122.50" rx="30.91" transform="rotate(11.69 452.95 393.51)" data-astro-cid-f7espo7c></rect><rect class="logo-eye" x="528.56" y="346.31" width="62.08" height="123.98" rx="31.04" transform="rotate(11.92 559.60 408.30)" data-astro-cid-f7espo7c></rect></g><circle class="logo-p1" cx="344.18" cy="597.57" r="41.83" data-astro-cid-f7espo7c></circle></svg><p data-astro-cid-jo6i4kqk><strong data-astro-cid-jo6i4kqk>小耳 Earlet<span class="footer-formerly" data-astro-cid-jo6i4kqk>（原饭耳 App）</span></strong><span class="footer-status" data-astro-cid-jo6i4kqk>已上架 App Store：搜「小耳」就能下载，现在收费 1 元。</span><span class="footer-status" data-astro-cid-jo6i4kqk>想提建议、反馈问题，<a href="/#group" data-astro-cid-jo6i4kqk>扫码进用户群</a>。</span><span class="footer-status" data-astro-cid-jo6i4kqk>作者在做饭导五常大米，给餐厅供米。</span><a class="footer-shop" href="https://store.weixin.qq.com/shop/b/rKLGUz4XqmFKlfA?entrance_id=h5" data-astro-cid-jo6i4kqk>去送家人饭导五常大米～新米刚刚上市！</a></p></div><nav class="footer-links" aria-label="条款和其他" data-astro-cid-jo6i4kqk><a href="/terms/" data-astro-cid-jo6i4kqk>使用条款与免责声明</a><a href="/privacy/" data-astro-cid-jo6i4kqk>隐私说明</a><a href="/changelog/" data-astro-cid-jo6i4kqk>更新记录</a><a href="https://ceo.fandao.dev/" data-astro-cid-jo6i4kqk>作者 干饭CEO 的博客</a></nav></div></footer></body></html>
